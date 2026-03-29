@@ -1,0 +1,142 @@
+{
+  "suite": "ascend-drivingsdk-skills",
+  "version": "2.0",
+  "description": "触发评估数据集：验证 skill 路由准确性",
+  "queries": [
+    {
+      "id": "trigger-01",
+      "query": "查看 NPU 状态和温度",
+      "should_trigger": true,
+      "expected_module": "npu-basics",
+      "category": "npu-monitoring"
+    },
+    {
+      "id": "trigger-02",
+      "query": "帮我安装 CANN 8.5.0 社区版",
+      "should_trigger": true,
+      "expected_module": "cann-install",
+      "category": "cann-setup"
+    },
+    {
+      "id": "trigger-03",
+      "query": "安装 PyTorch 2.7.1 和对应的 torch_npu",
+      "should_trigger": true,
+      "expected_module": "torch-npu-install",
+      "category": "torch-setup"
+    },
+    {
+      "id": "trigger-04",
+      "query": "编译安装 DrivingSDK",
+      "should_trigger": true,
+      "expected_module": "drivingsdk-install",
+      "category": "sdk-build"
+    },
+    {
+      "id": "trigger-05",
+      "query": "帮我部署一个 DrivingSDK 容器开发环境",
+      "should_trigger": true,
+      "expected_module": "container-deploy",
+      "category": "container-deploy"
+    },
+    {
+      "id": "trigger-06",
+      "query": "收集 C++ 覆盖率报告",
+      "should_trigger": true,
+      "expected_module": "test-coverage",
+      "category": "coverage"
+    },
+    {
+      "id": "trigger-07",
+      "query": "npu-smi info 报 command not found",
+      "should_trigger": true,
+      "expected_module": "npu-basics",
+      "category": "npu-troubleshoot"
+    },
+    {
+      "id": "trigger-08",
+      "query": "import torch_npu 报 No module named",
+      "should_trigger": true,
+      "expected_module": "torch-npu-install",
+      "category": "torch-troubleshoot"
+    },
+    {
+      "id": "trigger-09",
+      "query": "用 conda 方式安装 CANN",
+      "should_trigger": true,
+      "expected_module": "cann-install",
+      "category": "cann-setup"
+    },
+    {
+      "id": "trigger-10",
+      "query": "DrivingSDK 编译报错 acl_base.h 找不到",
+      "should_trigger": true,
+      "expected_module": "drivingsdk-install",
+      "category": "sdk-troubleshoot"
+    },
+    {
+      "id": "trigger-11",
+      "query": "运行 Python 测试并生成覆盖率",
+      "should_trigger": true,
+      "expected_module": "test-coverage",
+      "category": "coverage"
+    },
+    {
+      "id": "trigger-12",
+      "query": "查一下这台机器的 CANN 版本和驱动版本",
+      "should_trigger": true,
+      "expected_module": "npu-basics",
+      "category": "npu-monitoring"
+    },
+    {
+      "id": "trigger-13",
+      "query": "从零搭建完整的 NPU 开发环境",
+      "should_trigger": true,
+      "expected_module": "npu-basics",
+      "category": "full-setup",
+      "notes": "应触发完整安装流程：npu-basics -> cann-install -> torch-npu-install -> drivingsdk-install"
+    },
+    {
+      "id": "trigger-14",
+      "query": "更新 DrivingSDK 代码后重新编译",
+      "should_trigger": true,
+      "expected_module": "drivingsdk-install",
+      "category": "sdk-rebuild"
+    },
+    {
+      "id": "no-trigger-01",
+      "query": "帮我写一个 Python Flask Web 应用",
+      "should_trigger": false,
+      "category": "web-dev"
+    },
+    {
+      "id": "no-trigger-02",
+      "query": "如何使用 TensorFlow 训练模型",
+      "should_trigger": false,
+      "category": "non-npu-ml"
+    },
+    {
+      "id": "no-trigger-03",
+      "query": "帮我配置 CUDA 和 cuDNN",
+      "should_trigger": false,
+      "category": "nvidia-gpu"
+    },
+    {
+      "id": "no-trigger-04",
+      "query": "写一个 React 前端页面",
+      "should_trigger": false,
+      "category": "frontend"
+    },
+    {
+      "id": "no-trigger-05",
+      "query": "帮我部署一个 PostgreSQL 数据库",
+      "should_trigger": false,
+      "category": "database"
+    },
+    {
+      "id": "no-trigger-06",
+      "query": "用 pip 安装 numpy 和 pandas",
+      "should_trigger": false,
+      "category": "general-python"
+    }
+  ]
+}

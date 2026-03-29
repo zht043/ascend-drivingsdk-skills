@@ -1,0 +1,75 @@
+---
+name: ascend-drivingsdk-skills/test-coverage
+description: C++/Python代码覆盖率收集，支持gcov/lcov和coverage模块
+---
+
+# test-coverage
+
+## 功能
+收集 C++（gcov/lcov）和 Python（coverage 模块）代码覆盖率，生成 HTML/XML 报告。
+
+## 适用场景
+- 收集 C++ 代码覆盖率（gcov/lcov）
+- 收集 Python 代码覆盖率（coverage 模块）
+- 生成覆盖率 HTML/XML 报告
+
+## 不适用场景
+- 运行功能测试（非覆盖率模式）-> 直接使用 pytest
+- 安装开发环境 -> 使用其他模块
+
+## 运行环境
+- **执行环境**：Linux（容器内，Ascend NPU 环境）
+
+## 前置条件
+项目需完成构建集成，参考 `docs/build-integration.md`。
+
+### 测试依赖安装
+
+覆盖率收集前 **必须** 确保测试依赖已安装。Agent **不能跳过此检查** -- 缺少依赖会导致所有测试在 import 阶段直接 FAIL（典型报错：`ModuleNotFoundError: No module named 'expecttest'`）。
+
+**Agent 执行顺序**：
+
+1. **先验证**：在容器内执行 `python -c "import expecttest; import hypothesis"` 快速检测核心测试依赖是否存在
+2. **若缺失**，按顺序安装：
+   - 根目录依赖：`pip install -r requirements.txt`
+   - 测试专用依赖：`pip install -r tests/requirements.txt`
+     - 包含：torch_scatter, torchvision, hypothesis, expecttest, pyyaml, prettytable, pydantic
+3. mmcv 源码编译（需要网络访问）：
+   ```bash
+   git clone -b 1.x https://github.com/open-mmlab/mmcv.git
+   cd mmcv
+   MMCV_WITH_OPS=1 FORCE_NPU=1 python setup.py build_ext
+   MMCV_WITH_OPS=1 FORCE_NPU=1 python setup.py develop
+   cd ../
+   ```
+
+**注意**：如环境无外网访问，需先配置代理：
+```bash
+export http_proxy=http://127.0.0.1:<proxy_port>
+export https_proxy=http://127.0.0.1:<proxy_port>
+```
+
+## 使用
+```bash
+# C++ 覆盖率（需先以 COVERAGE=ON 构建并执行测试）
+bash scripts/collect-cpp-coverage.sh [--project-root DIR] [--output-dir DIR]
+
+# Python 覆盖率
+bash scripts/run-py-coverage.sh [--test-dir DIR] [--source PKG] [--format html|xml]
+```
+
+## 配置
+参考本目录 `config.example.yaml`，复制为 `config.yaml` 后由 agent 引导填写。
+
+## 跨平台兼容
+- 所有脚本包含 Windows 换行符（`\r\n`）自动修复
+- Python 测试从测试文件所在目录执行（确保 `data_cache` 等相对 import 可用）
+- 覆盖率数据文件（`.coverage.*`）从各测试子目录收集到项目根目录后合并
+
+## 安全约束
+- 覆盖率收集不修改源码，仅产生报告文件
+- C++ 覆盖率需先以 `COVERAGE=ON` 模式构建项目
+
+## Token约束
+- 覆盖率报告：只读 summary 行，不读完整 HTML
+- 测试输出：失败时只看失败用例
